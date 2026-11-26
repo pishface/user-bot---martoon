@@ -95,7 +95,15 @@ class Broker:
                 await old.close()
             except Exception:
                 pass
-        await self.connect()
+        api, self.api = self.api, None
+        if api is not None:
+            try:
+                res = api.close()
+                if asyncio.iscoroutine(res):
+                    await res
+            except Exception:
+                pass
+              await self.connect()
 
     async def close(self):
         if self.connection is not None:

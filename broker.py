@@ -104,7 +104,7 @@ class Broker:
             except Exception:
                 pass
               
-      await self.connect()
+        await self.connect()
 
     async def close(self):
         if self.connection is not None:
